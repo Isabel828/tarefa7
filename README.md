@@ -2,6 +2,8 @@
 
 Firmware em C para Raspberry Pi Pico W que funciona como um dado eletrônico: ao pressionar o botão A, o sistema sorteia um número de 1 a 6 e o exibe em uma matriz de LEDs NeoPixel, com efeitos visuais de transição.
 
+<img src="docs/arquitetura.png" alt="Diagrama de arquitetura do NeoControlLab" width="820">
+
 ### Funcionamento
 
 1. O botão A (GPIO 5) é tratado por interrupção na borda de descida, sem travar o laço principal.
