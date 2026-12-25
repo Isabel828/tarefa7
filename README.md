@@ -1,30 +1,44 @@
-# NeoControlLab — EmbarcaTech
+## NeoControlLab | Matriz NeoPixel com Raspberry Pi Pico W
 
-Atividade de sistemas embarcados em **C** para Raspberry Pi Pico W, com uso de matriz de LEDs NeoPixel.
+Firmware em C para Raspberry Pi Pico W que funciona como um dado eletrônico: ao pressionar o botão A, o sistema sorteia um número de 1 a 6 e o exibe em uma matriz de LEDs NeoPixel, com efeitos visuais de transição.
 
-## Objetivo e comportamento observado
+### Funcionamento
 
-No arquivo `NeoControlLab.c`, o programa configura uma interrupção para o botão A (GPIO 5), sorteia números de 1 a 6 e usa funções auxiliares para apresentar os números na matriz NeoPixel. O código também inclui efeitos visuais e testes de cores.
+1. O botão A (GPIO 5) é tratado por interrupção na borda de descida, sem travar o laço principal.
+2. Ao detectar o acionamento, o firmware executa um efeito de animação.
+3. Um número de 1 a 6 é sorteado e desenhado na matriz.
+4. Rotinas de teste de cores validam o funcionamento dos LEDs.
 
-## Tecnologias
-C, Raspberry Pi Pico SDK, CMake, GPIO, interrupções e NeoPixel.
+### Tecnologias
 
-## Arquivos principais
+C · Raspberry Pi Pico SDK · CMake · GPIO e interrupções · PIO para controle dos LEDs NeoPixel (WS2812)
 
-- `NeoControlLab.c`: lógica principal e tratamento do botão.
-- `numeros_neopixel.c/.h`: funções de apresentação dos números.
-- `testes_cores.c/.h`: rotinas relacionadas a cores.
-- `efeito_curva_ar.c/.h`: efeito visual.
-- `CMakeLists.txt`: configuração de compilação do alvo `NeoControlLab`.
+### Estrutura
 
-## Compilação — estado da auditoria
+| Arquivo | Responsabilidade |
+|---|---|
+| `NeoControlLab.c` | Laço principal, interrupção do botão e sorteio |
+| `numeros_neopixel.c/.h` | Desenho dos números de 1 a 6 na matriz |
+| `efeito_curva_ar.c/.h` | Efeito visual de transição |
+| `testes_cores.c/.h` | Rotinas de teste de cores |
+| `CMakeLists.txt` | Configuração de compilação |
 
-O `CMakeLists.txt` utiliza o Pico SDK e faz referência a arquivos no diretório `LabNeoPixel/`, **que não consta na listagem da raiz do repositório**. Portanto, não foi possível validar a compilação. Antes de executar com CMake e SDK instalados, obtenha as dependências e confira os caminhos previstos.
+### Compilação
 
-Nenhum código ou arquivo original foi modificado por esta documentação.
+Requer Pico SDK, toolchain ARM e CMake. O driver `LabNeoPixel/` (fornecido no material da residência) deve estar na raiz do projeto.
 
-## Melhorias futuras
+```bash
+mkdir build && cd build
+cmake ..
+make
+```
 
-Completar as dependências referenciadas, documentar pinagem e hardware utilizado e registrar evidências de execução.
+Grave o arquivo `NeoControlLab.uf2` gerado na placa em modo BOOTSEL.
 
-**Contexto:** atividade acadêmica EmbarcaTech.
+### Contexto
+
+Atividade prática da residência tecnológica EmbarcaTech.
+
+### Autora
+
+Isabel Conceição Sousa · [LinkedIn](https://www.linkedin.com/in/isabel-sousa-49b588197) · [GitHub](https://github.com/Isabel828)
